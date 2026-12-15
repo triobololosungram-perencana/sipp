@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helpdesk Pelayanan DAPODIK — Dinas Pendidikan Kab. Mojokerto</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
+          <i data-lucide="school" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Helpdesk Pelayanan DAPODIK</h1>
+          <p class="text-xs text-slate-300">Bidang Perencanaan &bull; Dinas Pendidikan Kab. Mojokerto</p>
+        </div>
+      </div>
+      <div id="connectionBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-200 border border-amber-400/30">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>Mode Demo (Lokal)</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-slate-800/80 border-t border-slate-700/70">
+      <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto" aria-label="Navigasi Utama">
+        <button id="tabBtnAjukan" data-tab="ajukan" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-emerald-400 text-white whitespace-nowrap transition-colors">
+          <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+          <span>Ajukan Bantuan</span>
+        </button>
+        <button id="tabBtnLacak" data-tab="lacak" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors">
+          <i data-lucide="search-check" class="w-4 h-4"></i>
+          <span>Lacak Tiket</span>
+        </button>
+        <button id="tabBtnAdmin" data-tab="admin" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Panel Admin</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- TAB 1: AJUKAN BANTUAN -->
+    <section id="panelAjukan" class="tab-panel fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Form Column -->
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+          <div class="mb-6">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">Formulir Permintaan Bantuan DAPODIK</h2>
+            <p class="text-sm text-slate-500 mt-1">Isi data sekolah, pilih kategori kendala, dan unggah dokumen pendukung yang diminta.</p>
+          </div>
+
+          <form id="ticketForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="npsn" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">NPSN Sekolah *</label>
+                <input id="npsn" type="text" inputmode="numeric" maxlength="8" required placeholder="Contoh: 20502711" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" />
+              </div>
+              <div>
+                <label for="jenjang" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Jenjang *</label>
+                <select id="jenjang" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="">-- Pilih Jenjang --</option>
+                  <option value="PAUD / TK">PAUD / TK</option>
+                  <option value="SD">SD</option>
+                  <option value="SMP">SMP</option>
+                  <option value="PKBM / SKB">PKBM / SKB</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="namaSekolah" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Nama Satuan Pendidikan *</label>
+                <input id="namaSekolah" type="text" required placeholder="Contoh: SDN Pungging 1" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label for="kecamatan" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Kecamatan (Kab. Mojokerto) *</label>
+                <select id="kecamatan" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="">-- Pilih Kecamatan --</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="namaOperator" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Nama Operator Sekolah *</label>
+                <input id="namaOperator" type="text" required placeholder="Nama lengkap operator" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label for="noWa" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">No. WhatsApp Aktif *</label>
+                <input id="noWa" type="tel" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="kategori" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Kategori Kendala *</label>
+                <select id="kategori" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="">-- Pilih Kategori --</option>
+                  <option value="Tarik Siswa / Mutasi">Tarik Siswa / Mutasi</option>
+                  <option value="Reset Akun / Password">Reset Akun / Password</option>
+                  <option value="Tambah PTK / NUPTK">Tambah PTK / NUPTK</option>
+                  <option value="Validasi Sarpras & Rombel">Validasi Sarpras &amp; Rombel</option>
+                  <option value="Sinkronisasi / Error Aplikasi">Sinkronisasi / Error Aplikasi</option>
+                  <option value="Perubahan Data Pokok Sekolah">Perubahan Data Pokok Sekolah</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div>
+                <label for="prioritas" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Tingkat Urgensi</label>
+                <select id="prioritas" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="Normal">Normal</option>
+                  <option value="Tinggi / Mendesak (Batas Cut-Off)">Tinggi / Mendesak (Batas Cut-Off)</option>
+                </select>
+                <p id="urgencyTelegramHint" class="hidden mt-1.5 text-[11px] font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1">
+                  Notifikasi instan akan dikirim ke Telegram Bot Tim Dinas.
+                </p>
+              </div>
+            </div>
+
+            <!-- Dynamic Upload Requirement Box -->
+            <div id="uploadRequirementBox" class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="paperclip" class="w-4 h-4 text-emerald-600"></i>
+                  <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">Unggah Dokumen / Bukti Pendukung</span>
+                </div>
+                <span id="uploadRequiredBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">Pilih Kategori</span>
+              </div>
+
+              <div id="uploadChecklist" class="text-xs text-slate-600 bg-white border border-slate-200 rounded-xl p-3">
+                Pilih <strong>Kategori Kendala</strong> terlebih dahulu untuk melihat dokumen yang disyaratkan.
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                <label for="fileUpload" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl cursor-pointer transition-colors shrink-0">
+                  <i data-lucide="upload-cloud" class="w-4 h-4 text-emerald-600"></i>
+                  <span>Pilih File (PDF / JPG / PNG)</span>
+                </label>
+                <input id="fileUpload" type="file" accept=".pdf,.jpg,.jpeg,.png" class="hidden" />
+                <div id="filePreviewInfo" class="text-xs text-slate-500 flex-1 truncate">Belum ada file dipilih (Maks. 5 MB)</div>
+                <button type="button" id="clearFileBtn" class="hidden px-2.5 py-1.5 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors shrink-0">Hapus File</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="uraian" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Uraian Kendala / Permohonan *</label>
+              <textarea id="uraian" rows="4" required placeholder="Jelaskan kendala secara spesifik (sertakan NISN/NIK jika terkait siswa atau PTK, serta pesan error yang muncul)..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </div>
+
+            <div>
+              <label for="linkLampiran" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Alternatif Link Google Drive (Jika file &gt; 5 MB)</label>
+              <input id="linkLampiran" type="url" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+              <button type="reset" id="resetFormBtn" class="px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition-colors">Reset Form</button>
+              <button type="submit" id="submitBtn" class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition-colors">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Kirim Permintaan Bantuan</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Info Sidebar -->
+        <div class="space-y-4">
+          <!-- Ticket Confirmation Card -->
+          <div id="confirmationCard" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5 shadow-sm fade-in">
+            <div class="flex items-center gap-2.5 text-emerald-800 font-bold text-base mb-2">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
+              <span>Tiket Berhasil Dibuat</span>
+            </div>
+            <p class="text-xs text-emerald-700 mb-3">Simpan nomor tiket di bawah ini untuk memantau status penanganan oleh admin jenjang:</p>
+            <div class="bg-white border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-2">
+              <span id="confirmTicketId" class="font-mono font-bold text-sm text-slate-900">DPD-20261215-001</span>
+              <button type="button" id="copyTicketBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-emerald-100 hover:bg-emerald-200 text-emerald-800 rounded-lg transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Salin</span>
+              </button>
+            </div>
+            <div id="telegramAlertBadge" class="hidden mt-2.5 px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-[11px] font-medium text-sky-800">
+              Notifikasi prioritas tinggi telah diteruskan ke Telegram Bot Tim Dinas.
+            </div>
+            <button type="button" id="goToTrackBtn" class="mt-3 w-full py-2 text-xs font-semibold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 rounded-xl transition-colors">
+              Lihat Status Tiket Ini &rarr;
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
+              <i data-lucide="info" class="w-4 h-4 text-blue-600"></i>
+              <span>Alur Layanan Helpdesk</span>
+            </h3>
+            <ol class="space-y-3 text-xs text-slate-600">
+              <li class="flex gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0">1</span>
+                <span>Operator memilih jenjang dan kategori kendala, lalu mengunggah dokumen persyaratan.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0">2</span>
+                <span>Tiket otomatis diteruskan ke <strong>Admin Jenjang</strong> terkait (PAUD/TK, SD, SMP, atau PKBM/SKB).</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0">3</span>
+                <span>Admin jenjang memverifikasi berkas dan memperbarui status serta catatan tindak lanjut.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0">4</span>
+                <span>Operator memantau progres melalui tab <strong>Lacak Tiket</strong>.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="bg-slate-900 text-slate-200 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-white mb-1.5">Ketentuan Upload Berkas</h3>
+            <ul class="text-xs space-y-1.5 text-slate-300 list-disc pl-4">
+              <li>Format yang didukung: <strong>PDF, JPG, JPEG, PNG</strong>.</li>
+              <li>Ukuran maksimal unggah langsung: <strong>5 MB</strong> (jika lebih dari 1 berkas, gabungkan menjadi 1 PDF).</li>
+              <li>Berkas tersimpan aman di Google Drive Dinas Pendidikan Kab. Mojokerto.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LACAK TIKET -->
+    <section id="panelLacak" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">Lacak Status Permintaan Bantuan</h2>
+        <p class="text-sm text-slate-500 mb-4">Masukkan Nomor Tiket (misal <span class="font-mono text-slate-700">DPD-20261215-001</span>) atau NPSN sekolah Anda.</p>
+
+        <form id="trackForm" class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="trackQuery" type="text" placeholder="Cari Nomor Tiket, NPSN, atau Nama Sekolah..." class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors whitespace-nowrap">
+            Cari Tiket
+          </button>
+          <button type="button" id="trackResetBtn" class="px-4 py-2.5 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors whitespace-nowrap">
+            Tampilkan Semua
+          </button>
+        </form>
+      </div>
+
+      <div id="trackResults" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 3: PANEL ADMIN -->
+    <section id="panelAdmin" class="tab-panel hidden fade-in space-y-5">
+      <!-- Admin Login Box -->
+      <div id="adminLoginBox" class="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <h2 class="text-lg font-bold text-slate-900 text-center">Login Admin Per Jenjang</h2>
+        <p class="text-sm text-slate-500 mt-1 mb-5 text-center">Pilih akun admin sesuai jenjang sekolah atau Super Admin Perencanaan.</p>
+        <form id="adminLoginForm" class="space-y-3.5">
+          <div>
+            <label for="adminRoleSelect" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Akun Admin / Jenjang</label>
+            <select id="adminRoleSelect" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="super_admin">Super Admin (Perencanaan - Semua Jenjang)</option>
+              <option value="admin_paud">Admin Jenjang PAUD / TK</option>
+              <option value="admin_sd">Admin Jenjang SD</option>
+              <option value="admin_smp">Admin Jenjang SMP</option>
+              <option value="admin_pkbm">Admin Jenjang PKBM / SKB</option>
+            </select>
+          </div>
+          <div>
+            <label for="adminPinInput" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">PIN Admin</label>
+            <input id="adminPinInput" type="password" required placeholder="Masukkan 6 digit PIN..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <button type="submit" class="w-full py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors">
+            Masuk Panel Admin
+          </button>
+        </form>
+        <div class="mt-5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-500 space-y-1">
+          <div class="font-semibold text-slate-700">PIN Simulasi / Awal per Jenjang:</div>
+          <div>Super Admin: <span class="font-mono font-semibold text-slate-700">123456</span> &bull; PAUD/TK: <span class="font-mono font-semibold text-slate-700">111111</span></div>
+          <div>SD: <span class="font-mono font-semibold text-slate-700">222222</span> &bull; SMP: <span class="font-mono font-semibold text-slate-700">333333</span> &bull; PKBM/SKB: <span class="font-mono font-semibold text-slate-700">444444</span></div>
+        </div>
+      </div>
+
+      <!-- Admin Dashboard Content -->
+      <div id="adminDashboard" class="hidden space-y-5">
+        <!-- Active Admin Role Banner -->
+        <div class="bg-slate-900 text-white rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30" id="activeAdminRoleBadge">Super Admin</span>
+            <span class="text-xs text-slate-300" id="activeAdminScopeText">Menampilkan seluruh jenjang sekolah</span>
+          </div>
+          <button type="button" id="adminLogoutBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-200 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/30 rounded-xl transition-colors">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Keluar</span>
+          </button>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Total Tiket (Sesuai Akses)</p>
+            <p id="statTotal" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm">
+            <p class="text-xs font-medium text-amber-700">Menunggu Antrean</p>
+            <p id="statMenunggu" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-blue-200 p-4 shadow-sm">
+            <p class="text-xs font-medium text-blue-700">Sedang Diproses</p>
+            <p id="statDiproses" class="text-2xl font-bold text-blue-600 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm">
+            <p class="text-xs font-medium text-emerald-700">Selesai Ditangani</p>
+            <p id="statSelesai" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Filters & Actions -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5 flex-1">
+            <input id="adminSearch" type="text" placeholder="Cari sekolah / NPSN / ID..." class="px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-52" />
+            <select id="adminFilterJenjang" class="px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+              <option value="Semua">Semua Jenjang</option>
+              <option value="PAUD / TK">PAUD / TK</option>
+              <option value="SD">SD</option>
+              <option value="SMP">SMP</option>
+              <option value="PKBM / SKB">PKBM / SKB</option>
+            </select>
+            <select id="adminFilterKecamatan" class="px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+              <option value="Semua">Semua Kecamatan</option>
+            </select>
+            <select id="adminFilterStatus" class="px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+              <option value="Semua">Semua Status</option>
+              <option value="Menunggu">Menunggu</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Perlu Revisi">Perlu Revisi</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="refreshDataBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Muat Ulang</span>
+            </button>
+            <button type="button" id="exportCsvBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Unduh CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ticket Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                  <th class="py-3.5 px-4">Tiket &amp; Tanggal</th>
+                  <th class="py-3.5 px-4">Sekolah &amp; Jenjang</th>
+                  <th class="py-3.5 px-4">Kategori, Kendala &amp; Berkas</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Update Tiket (Admin) -->
+  <div id="updateModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Tindak Lanjut Tiket</h3>
+          <p id="modalTicketMeta" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" id="closeModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="modalDetailBox" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 mb-4 space-y-1.5"></div>
+
+      <form id="updateTicketForm" class="space-y-3.5">
+        <input type="hidden" id="modalTicketId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modalStatus" class="block text-xs font-semibold text-slate-700 mb-1">Status Penanganan</label>
+            <select id="modalStatus" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white">
+              <option value="Menunggu">Menunggu</option>
+              <option value="Diproses">Diproses</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Perlu Revisi">Perlu Revisi</option>
+            </select>
+          </div>
+          <div>
+            <label for="modalPetugas" class="block text-xs font-semibold text-slate-700 mb-1">Petugas Penanganan</label>
+            <input id="modalPetugas" type="text" required placeholder="Nama petugas..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300" />
+          </div>
+        </div>
+        <div>
+          <label for="modalCatatan" class="block text-xs font-semibold text-slate-700 mb-1">Catatan Penyelesaian / Arahan ke Operator</label>
+          <textarea id="modalCatatan" rows="3" required placeholder="Tulis keterangan tindak lanjut atau instruksi untuk operator sekolah..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelModalBtn" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+          <button type="submit" id="saveUpdateBtn" class="px-4 py-2 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm"></div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>&copy; 2026 Bidang Perencanaan &mdash; Dinas Pendidikan Kabupaten Mojokerto</span>
+      <span>Powered by Google Apps Script &amp; Google Sheets</span>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * KONFIGURASI UTAMA
+     * Tempelkan URL Web App Google Apps Script Anda di sini setelah proses Deploy.
+     * Jika dibiarkan kosong (''), aplikasi berjalan dalam Mode Demo Lokal.
+     */
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzlXym3svnZHQe76Aer4LtsbTO5fJv9LOA-HEVoPrCU8SWFqW5SV9n0SgJ5mC3LCMIt/exec';
+
+    const KECAMATAN_MOJOKERTO = [
+      'Bangsal', 'Dawarblandong', 'Dlanggu', 'Gedeg', 'Gondang',
+      'Jatirejo', 'Jetis', 'Kemlagi', 'Kutorejo', 'Mojoanyar',
+      'Mojosari', 'Ngoro', 'Pacet', 'Pungging', 'Puri',
+      'Sooko', 'Trawas', 'Trowulan'
+    ];
+
+    const CATEGORY_UPLOAD_RULES = {
+      'Tarik Siswa / Mutasi': {
+        required: true,
+        docs: [
+          'Surat Keterangan Pindah / Mutasi dari sekolah asal (PDF/JPG)',
+          'Screenshot status peserta didik di SP Datadik'
+        ]
+      },
+      'Reset Akun / Password': {
+        required: true,
+        docs: [
+          'SK Penugasan Operator Sekolah terbaru (PDF)',
+          'Surat Permohonan Reset Akun bertandatangan Kepala Sekolah'
+        ]
+      },
+      'Tambah PTK / NUPTK': {
+        required: true,
+        docs: [
+          'SK Pengangkatan / SK Pembagian Tugas Mengajar (PDF)',
+          'Scan KTP & Ijazah terakhir PTK bersangkutan'
+        ]
+      },
+      'Validasi Sarpras & Rombel': {
+        required: false,
+        docs: [
+          'Screenshot tab Validasi / Sarpras pada aplikasi Dapodik',
+          'Foto kondisi riil ruangan atau denah sekolah (jika perubahan sarpras)'
+        ]
+      },
+      'Sinkronisasi / Error Aplikasi': {
+        required: true,
+        docs: [
+          'Screenshot pesan error / log sinkronisasi aplikasi Dapodik (JPG/PNG)'
+        ]
+      },
+      'Perubahan Data Pokok Sekolah': {
+        required: true,
+        docs: [
+          'SK Izin Operasional / Sertifikat NPSN terbaru (PDF)',
+          'Surat Pernyataan Perubahan Data dari Kepala Sekolah'
+        ]
+      },
+      'Lainnya': {
+        required: false,
+        docs: [
+          'Dokumen pendukung atau screenshot kendala terkait (opsional)'
+        ]
+      }
+    };
+
+    const DEMO_ADMIN_USERS = {
+      'super_admin': { pin: '123456', jenjang: 'Semua', label: 'Super Admin (Perencanaan)' },
+      'admin_paud':  { pin: '111111', jenjang: 'PAUD / TK', label: 'Admin Jenjang PAUD / TK' },
+      'admin_sd':    { pin: '222222', jenjang: 'SD', label: 'Admin Jenjang SD' },
+      'admin_smp':   { pin: '333333', jenjang: 'SMP', label: 'Admin Jenjang SMP' },
+      'admin_pkbm':  { pin: '444444', jenjang: 'PKBM / SKB', label: 'Admin Jenjang PKBM / SKB' }
+    };
+
+    const DEMO_SEED_TICKETS = [
+      {
+        Ticket_ID: 'DPD-20261215-001',
+        Tanggal_Masuk: '2026-12-15T08:15:00.000Z',
+        NPSN: '20502711',
+        Nama_Sekolah: 'SDN Pungging 1',
+        Jenjang: 'SD',
+        Kecamatan: 'Pungging',
+        Nama_Operator: 'Ahmad Fauzi',
+        No_WA: '081234567890',
+        Kategori: 'Tarik Siswa / Mutasi',
+        Prioritas: 'Mendesak (Batas Cut-Off)',
+        Uraian_Kendala: 'Mohon bantu tarik data siswa mutasi masuk dari Kab. Sidoarjo atas nama Raka Pratama (NISN 0154829102), di SP Datadik status sekolah asal belum rilis.',
+        Link_Lampiran: 'Surat_Mutasi_Raka.pdf',
+        Status: 'Diproses',
+        Catatan_Admin: 'Sedang dikoordinasikan dengan admin Dinas Kab. Sidoarjo untuk pelepasan data.',
+        Petugas: 'Admin Jenjang SD',
+        Updated_At: '2026-12-15T09:30:00.000Z'
+      },
+      {
+        Ticket_ID: 'DPD-20261215-002',
+        Tanggal_Masuk: '2026-12-15T09:40:00.000Z',
+        NPSN: '20502645',
+        Nama_Sekolah: 'SMPN 1 Mojosari',
+        Jenjang: 'SMP',
+        Kecamatan: 'Mojosari',
+        Nama_Operator: 'Siti Rahmawati',
+        No_WA: '085611223344',
+        Kategori: 'Validasi Sarpras & Rombel',
+        Prioritas: 'Normal',
+        Uraian_Kendala: 'Invalid pada ruang laboratorium IPA setelah update versi Dapodik terbaru, padahal kondisi bangunan sudah diisi sesuai kondisi riil.',
+        Link_Lampiran: 'Screenshot_Validasi_Lab.png',
+        Status: 'Menunggu',
+        Catatan_Admin: 'Tiket berhasil diterima dan masuk antrean admin jenjang SMP.',
+        Petugas: '-',
+        Updated_At: '2026-12-15T09:40:00.000Z'
+      },
+      {
+        Ticket_ID: 'DPD-20261214-009',
+        Tanggal_Masuk: '2026-12-14T13:20:00.000Z',
+        NPSN: '20560112',
+        Nama_Sekolah: 'TK Dharma Wanita Sooko',
+        Jenjang: 'PAUD / TK',
+        Kecamatan: 'Sooko',
+        Nama_Operator: 'Dewi Lestari',
+        No_WA: '082199887766',
+        Kategori: 'Reset Akun / Password',
+        Prioritas: 'Normal',
+        Uraian_Kendala: 'Operator lama resign, mohon reset akun SDM dan Dapodik sekolah sesuai SK Operator baru terlampir.',
+        Link_Lampiran: 'SK_Operator_TK_Sooko.pdf',
+        Status: 'Selesai',
+        Catatan_Admin: 'Akun operator sudah direset dan kredensial baru dikirim via WhatsApp terdaftar.',
+        Petugas: 'Admin Jenjang PAUD / TK',
+        Updated_At: '2026-12-14T15:10:00.000Z'
+      },
+      {
+        Ticket_ID: 'DPD-20261214-010',
+        Tanggal_Masuk: '2026-12-14T14:05:00.000Z',
+        NPSN: 'P9948201',
+        Nama_Sekolah: 'PKBM Bina Bangsa Trowulan',
+        Jenjang: 'PKBM / SKB',
+        Kecamatan: 'Trowulan',
+        Nama_Operator: 'Hendra Wijaya',
+        No_WA: '081355667788',
+        Kategori: 'Tambah PTK / NUPTK',
+        Prioritas: 'Normal',
+        Uraian_Kendala: 'Pengajuan tambah tutor Paket C baru atas nama Sulistiyowati, berkas SK dan ijazah sudah kami unggah.',
+        Link_Lampiran: 'Berkas_PTK_Sulistiyowati.pdf',
+        Status: 'Menunggu',
+        Catatan_Admin: 'Tiket berhasil diterima dan masuk antrean admin jenjang PKBM / SKB.',
+        Petugas: '-',
+        Updated_At: '2026-12-14T14:05:00.000Z'
+      }
+    ];
+
+    const state = {
+      activeTab: 'ajukan',
+      tickets: [],
+      selectedFile: null, // { name, mimeType, size, base64 }
+      adminSession: null, // { roleKey, jenjang, label, pin }
+      isLiveGas: Boolean(GAS_URL && GAS_URL.trim() !== '')
+    };
+
+    // --- Storage Helpers ---
+    function loadLocalTickets() {
+      try {
+        const raw = localStorage.getItem('dpd_mojokerto_tickets_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEMO_SEED_TICKETS));
+    }
+
+    function saveLocalTickets(tickets) {
+      try {
+        localStorage.setItem('dpd_mojokerto_tickets_v2', JSON.stringify(tickets));
+      } catch (e) {}
+    }
+
+    // --- API Helpers ---
+    async function fetchTickets() {
+      if (!state.isLiveGas) {
+        state.tickets = loadLocalTickets();
+        return state.tickets;
+      }
+      try {
+        const res = await fetch(GAS_URL + '?action=list');
+        const json = await res.json();
+        if (json.ok && Array.isArray(json.tickets)) {
+          state.tickets = json.tickets;
+          return state.tickets;
+        }
+        throw new Error(json.error || 'Gagal memuat data dari Google Sheet');
+      } catch (err) {
+        showToast('Gagal terhubung ke GAS: ' + err.message, 'error');
+        return state.tickets;
+      }
+    }
+
+    async function apiCreateTicket(payload) {
+      if (!state.isLiveGas) {
+        const now = new Date();
+        const ymd = now.toISOString().slice(0, 10).replace(/-/g, '');
+        const seq = String(state.tickets.length + 1).padStart(3, '0');
+        const lampiranDisplay = payload.fileData
+          ? payload.fileData.name
+          : (payload.linkLampiran || '');
+
+        const newTicket = {
+          Ticket_ID: 'DPD-' + ymd + '-' + seq,
+          Tanggal_Masuk: now.toISOString(),
+          NPSN: payload.npsn,
+          Nama_Sekolah: payload.namaSekolah,
+          Jenjang: payload.jenjang,
+          Kecamatan: payload.kecamatan,
+          Nama_Operator: payload.namaOperator,
+          No_WA: payload.noWa,
+          Kategori: payload.kategori,
+          Prioritas: payload.prioritas,
+          Uraian_Kendala: payload.uraian,
+          Link_Lampiran: lampiranDisplay,
+          Status: 'Menunggu',
+          Catatan_Admin: 'Tiket berhasil diterima dan masuk antrean admin jenjang ' + payload.jenjang + '.',
+          Petugas: '-',
+          Updated_At: now.toISOString()
+        };
+        state.tickets.unshift(newTicket);
+        saveLocalTickets(state.tickets);
+        return { ok: true, ticket: newTicket };
+      }
+
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'createTicket', data: payload })
+      });
+      return await res.json();
+    }
+
+    async function apiVerifyAdmin(roleKey, pin) {
+      if (!state.isLiveGas) {
+        const user = DEMO_ADMIN_USERS[roleKey];
+        if (!user || user.pin !== pin) {
+          return { ok: false, error: 'PIN salah untuk akun tersebut.' };
+        }
+        return { ok: true, admin: { roleKey: roleKey, jenjang: user.jenjang, label: user.label } };
+      }
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'verifyAdmin', roleKey: roleKey, pin: pin })
+      });
+      return await res.json();
+    }
+
+    async function apiUpdateTicket(ticketId, status, petugas, catatan) {
+      if (!state.isLiveGas) {
+        const idx = state.tickets.findIndex(function(t) { return t.Ticket_ID === ticketId; });
+        if (idx === -1) return { ok: false, error: 'Tiket tidak ditemukan.' };
+        const admin = state.adminSession;
+        if (admin && admin.jenjang !== 'Semua' && state.tickets[idx].Jenjang !== admin.jenjang) {
+          return { ok: false, error: 'Akses ditolak untuk jenjang ini.' };
+        }
+        state.tickets[idx].Status = status;
+        state.tickets[idx].Petugas = petugas;
+        state.tickets[idx].Catatan_Admin = catatan;
+        state.tickets[idx].Updated_At = new Date().toISOString();
+        saveLocalTickets(state.tickets);
+        return { ok: true };
+      }
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'updateTicket',
+          roleKey: state.adminSession.roleKey,
+          pin: state.adminSession.pin,
+          ticketId: ticketId,
+          status: status,
+          petugas: petugas,
+          catatan: catatan
+        })
+      });
+      return await res.json();
+    }
+
+    // --- UI Helpers ---
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDateIndo(iso) {
+      if (!iso) return '-';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleString('id-ID', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function statusBadge(status) {
+      const map = {
+        'Menunggu': 'bg-amber-100 text-amber-800 border-amber-200',
+        'Diproses': 'bg-blue-100 text-blue-800 border-blue-200',
+        'Selesai': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        'Perlu Revisi': 'bg-rose-100 text-rose-800 border-rose-200'
+      };
+      const cls = map[status] || 'bg-slate-100 text-slate-700 border-slate-200';
+      return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ' + cls + '">' + escapeHtml(status) + '</span>';
+    }
+
+    function renderAttachmentChip(linkOrName) {
+      if (!linkOrName) return '<span class="text-slate-400">Tanpa lampiran</span>';
+      if (linkOrName.indexOf('http') === 0) {
+        return '<a href="' + escapeHtml(linkOrName) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-blue-600 hover:underline font-medium">Lihat Berkas Lampiran</a>';
+      }
+      return '<span class="inline-flex items-center gap-1 text-slate-700 font-medium">Berkas: ' + escapeHtml(linkOrName) + '</span>';
+    }
+
+    function showToast(msg, type) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white';
+      el.className = 'px-4 py-3 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 fade-in ' + bg;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(function() { el.remove(); }, 3500);
+    }
+
+    function updateUploadRequirementUI(kategori) {
+      const badge = document.getElementById('uploadRequiredBadge');
+      const checklist = document.getElementById('uploadChecklist');
+      const rule = CATEGORY_UPLOAD_RULES[kategori];
+
+      if (!rule) {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700';
+        badge.textContent = 'Pilih Kategori';
+        checklist.innerHTML = 'Pilih <strong>Kategori Kendala</strong> terlebih dahulu untuk melihat dokumen yang disyaratkan.';
+        return;
+      }
+
+      if (rule.required) {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700 border border-rose-200';
+        badge.textContent = 'Wajib Unggah Berkas';
+      } else {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700 border border-blue-200';
+        badge.textContent = 'Opsional / Disarankan';
+      }
+
+      const itemsHtml = rule.docs.map(function(d) {
+        return '<li>' + escapeHtml(d) + '</li>';
+      }).join('');
+      checklist.innerHTML =
+        '<div class="font-semibold text-slate-800 mb-1">Dokumen yang dibutuhkan untuk kategori ini:</div>' +
+        '<ul class="list-disc pl-4 space-y-0.5">' + itemsHtml + '</ul>';
+    }
+
+    function clearSelectedFile() {
+      state.selectedFile = null;
+      document.getElementById('fileUpload').value = '';
+      document.getElementById('filePreviewInfo').textContent = 'Belum ada file dipilih (Maks. 5 MB)';
+      document.getElementById('clearFileBtn').classList.add('hidden');
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('border-emerald-400', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+        btn.classList.toggle('text-slate-300', !isActive);
+      });
+
+      document.getElementById('panelAjukan').classList.toggle('hidden', tabName !== 'ajukan');
+      document.getElementById('panelLacak').classList.toggle('hidden', tabName !== 'lacak');
+      document.getElementById('panelAdmin').classList.toggle('hidden', tabName !== 'admin');
+
+      if (tabName === 'lacak') renderTrackResults();
+      if (tabName === 'admin' && state.adminSession) renderAdminDashboard();
+    }
+
+    // --- Render Track Results ---
+    function renderTrackResults() {
+      const q = document.getElementById('trackQuery').value.trim().toLowerCase();
+      const container = document.getElementById('trackResults');
+      const filtered = state.tickets.filter(function(t) {
+        if (!q) return true;
+        return (
+          t.Ticket_ID.toLowerCase().includes(q) ||
+          t.NPSN.toLowerCase().includes(q) ||
+          t.Nama_Sekolah.toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML =
+          '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">' +
+          'Tidak ditemukan tiket yang cocok dengan kata kunci tersebut.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(function(t) {
+        return (
+          '<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">' +
+            '<div class="flex flex-wrap items-start justify-between gap-2 mb-3">' +
+              '<div>' +
+                '<div class="flex items-center gap-2 flex-wrap">' +
+                  '<span class="font-mono text-sm font-bold text-slate-900">' + escapeHtml(t.Ticket_ID) + '</span>' +
+                  statusBadge(t.Status) +
+                  '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">' + escapeHtml(t.Jenjang) + '</span>' +
+                  (t.Prioritas && t.Prioritas.indexOf('Mendesak') !== -1
+                    ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">Mendesak</span>'
+                    : '') +
+                '</div>' +
+                '<h3 class="text-base font-bold text-slate-900 mt-1">' + escapeHtml(t.Nama_Sekolah) + ' <span class="font-normal text-xs text-slate-500">(NPSN: ' + escapeHtml(t.NPSN) + ' &bull; Kec. ' + escapeHtml(t.Kecamatan) + ')</span></h3>' +
+              '</div>' +
+              '<span class="text-xs text-slate-400">' + formatDateIndo(t.Tanggal_Masuk) + '</span>' +
+            '</div>' +
+            '<p class="text-xs font-semibold text-emerald-700 mb-1">' + escapeHtml(t.Kategori) + '</p>' +
+            '<p class="text-sm text-slate-700 mb-2">' + escapeHtml(t.Uraian_Kendala) + '</p>' +
+            '<div class="text-xs mb-3">' + renderAttachmentChip(t.Link_Lampiran) + '</div>' +
+            '<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 text-slate-500 mb-1">' +
+                '<span class="font-semibold text-slate-700">Catatan Admin:</span>' +
+                '<span>Petugas: <strong class="text-slate-700">' + escapeHtml(t.Petugas || '-') + '</strong> &bull; Update: ' + formatDateIndo(t.Updated_At) + '</span>' +
+              '</div>' +
+              '<p class="text-slate-700">' + escapeHtml(t.Catatan_Admin || '-') + '</p>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function getAccessibleTicketsForAdmin() {
+      if (!state.adminSession) return [];
+      const jenjangScope = state.adminSession.jenjang;
+      if (jenjangScope === 'Semua') return state.tickets;
+      return state.tickets.filter(function(t) { return t.Jenjang === jenjangScope; });
+    }
+
+    // --- Render Admin Dashboard ---
+    function renderAdminDashboard() {
+      const admin = state.adminSession;
+      if (!admin) return;
+
+      document.getElementById('activeAdminRoleBadge').textContent = admin.label;
+      document.getElementById('activeAdminScopeText').textContent =
+        admin.jenjang === 'Semua'
+          ? 'Akses penuh seluruh jenjang sekolah (PAUD/TK, SD, SMP, PKBM/SKB)'
+          : 'Akses khusus tiket jenjang ' + admin.jenjang;
+
+      const filterJenjangEl = document.getElementById('adminFilterJenjang');
+      if (admin.jenjang === 'Semua') {
+        filterJenjangEl.classList.remove('hidden');
+      } else {
+        filterJenjangEl.classList.add('hidden');
+        filterJenjangEl.value = 'Semua';
+      }
+
+      const scopedTickets = getAccessibleTicketsForAdmin();
+      document.getElementById('statTotal').textContent = scopedTickets.length;
+      document.getElementById('statMenunggu').textContent = scopedTickets.filter(function(t) { return t.Status === 'Menunggu'; }).length;
+      document.getElementById('statDiproses').textContent = scopedTickets.filter(function(t) { return t.Status === 'Diproses'; }).length;
+      document.getElementById('statSelesai').textContent = scopedTickets.filter(function(t) { return t.Status === 'Selesai'; }).length;
+
+      const q = document.getElementById('adminSearch').value.trim().toLowerCase();
+      const fJenjang = filterJenjangEl.value;
+      const fKec = document.getElementById('adminFilterKecamatan').value;
+      const fStatus = document.getElementById('adminFilterStatus').value;
+
+      const rows = scopedTickets.filter(function(t) {
+        const matchQ = !q || t.Ticket_ID.toLowerCase().includes(q) || t.NPSN.toLowerCase().includes(q) || t.Nama_Sekolah.toLowerCase().includes(q);
+        const matchJ = fJenjang === 'Semua' || t.Jenjang === fJenjang;
+        const matchK = fKec === 'Semua' || t.Kecamatan === fKec;
+        const matchS = fStatus === 'Semua' || t.Status === fStatus;
+        return matchQ && matchJ && matchK && matchS;
+      });
+
+      const tbody = document.getElementById('adminTableBody');
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-slate-400">Tidak ada tiket yang sesuai filter untuk jenjang ini.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(function(t) {
+        return (
+          '<tr class="hover:bg-slate-50/80 transition-colors">' +
+            '<td class="py-3.5 px-4 align-top whitespace-nowrap">' +
+              '<div class="font-mono text-xs font-bold text-slate-900">' + escapeHtml(t.Ticket_ID) + '</div>' +
+              '<div class="text-[11px] text-slate-400 mt-0.5">' + formatDateIndo(t.Tanggal_Masuk) + '</div>' +
+            '</td>' +
+            '<td class="py-3.5 px-4 align-top">' +
+              '<div class="font-semibold text-slate-900">' + escapeHtml(t.Nama_Sekolah) + '</div>' +
+              '<div class="text-xs text-slate-500">NPSN: ' + escapeHtml(t.NPSN) + ' &bull; <strong>' + escapeHtml(t.Jenjang) + '</strong> &bull; Kec. ' + escapeHtml(t.Kecamatan) + '</div>' +
+              '<div class="text-[11px] text-slate-400 mt-0.5">Op: ' + escapeHtml(t.Nama_Operator) + ' (' + escapeHtml(t.No_WA) + ')</div>' +
+            '</td>' +
+            '<td class="py-3.5 px-4 align-top max-w-xs">' +
+              '<div class="text-xs font-semibold text-emerald-700">' + escapeHtml(t.Kategori) + '</div>' +
+              '<div class="text-xs text-slate-600 line-clamp-2 mt-0.5">' + escapeHtml(t.Uraian_Kendala) + '</div>' +
+              '<div class="text-[11px] mt-1">' + renderAttachmentChip(t.Link_Lampiran) + '</div>' +
+            '</td>' +
+            '<td class="py-3.5 px-4 align-top whitespace-nowrap">' +
+              statusBadge(t.Status) +
+              '<div class="text-[11px] text-slate-400 mt-1">Petugas: ' + escapeHtml(t.Petugas || '-') + '</div>' +
+            '</td>' +
+            '<td class="py-3.5 px-4 align-top text-right whitespace-nowrap">' +
+              '<button type="button" data-ticket-id="' + escapeHtml(t.Ticket_ID) + '" class="open-update-btn px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">Proses</button>' +
+            '</td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    function openUpdateModal(ticketId) {
+      const t = state.tickets.find(function(item) { return item.Ticket_ID === ticketId; });
+      if (!t) return;
+      document.getElementById('modalTicketId').value = t.Ticket_ID;
+      document.getElementById('modalTicketMeta').textContent = t.Ticket_ID + ' • ' + t.Nama_Sekolah + ' (' + t.Jenjang + ' • Kec. ' + t.Kecamatan + ')';
+      document.getElementById('modalDetailBox').innerHTML =
+        '<div><strong>Operator:</strong> ' + escapeHtml(t.Nama_Operator) + ' (WA: ' + escapeHtml(t.No_WA) + ')</div>' +
+        '<div><strong>Kategori:</strong> ' + escapeHtml(t.Kategori) + '</div>' +
+        '<div><strong>Kendala:</strong> ' + escapeHtml(t.Uraian_Kendala) + '</div>' +
+        '<div><strong>Lampiran:</strong> ' + renderAttachmentChip(t.Link_Lampiran) + '</div>';
+      document.getElementById('modalStatus').value = t.Status || 'Menunggu';
+      document.getElementById('modalPetugas').value =
+        (t.Petugas && t.Petugas !== '-') ? t.Petugas : (state.adminSession ? state.adminSession.label : 'Admin');
+      document.getElementById('modalCatatan').value = t.Catatan_Admin || '';
+      document.getElementById('updateModal').classList.remove('hidden');
+    }
+
+    function closeUpdateModal() {
+      document.getElementById('updateModal').classList.add('hidden');
+    }
+
+    function exportTicketsCsv() {
+      const scopedTickets = getAccessibleTicketsForAdmin();
+      const headers = ['Ticket_ID', 'Tanggal_Masuk', 'NPSN', 'Nama_Sekolah', 'Jenjang', 'Kecamatan', 'Nama_Operator', 'No_WA', 'Kategori', 'Prioritas', 'Link_Lampiran', 'Status', 'Petugas', 'Catatan_Admin'];
+      const lines = [headers.join(',')];
+      scopedTickets.forEach(function(t) {
+        const vals = headers.map(function(h) {
+          const v = String(t[h] || '').replace(/"/g, '""');
+          return '"' + v + '"';
+        });
+        lines.push(vals.join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const suffix = state.adminSession && state.adminSession.jenjang !== 'Semua'
+        ? '_' + state.adminSession.jenjang.replace(/[^a-zA-Z0-9]/g, '_')
+        : '';
+      a.download = 'rekap_helpdesk_dapodik_mojokerto' + suffix + '.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Rekap CSV berhasil diunduh.', 'success');
+    }
+
+    // --- Init ---
+    document.addEventListener('DOMContentLoaded', async function() {
+      const selForm = document.getElementById('kecamatan');
+      const selAdmin = document.getElementById('adminFilterKecamatan');
+      KECAMATAN_MOJOKERTO.forEach(function(kec) {
+        const opt1 = document.createElement('option');
+        opt1.value = kec;
+        opt1.textContent = kec;
+        selForm.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = kec;
+        opt2.textContent = kec;
+        selAdmin.appendChild(opt2);
+      });
+
+      const badge = document.getElementById('connectionBadge');
+      if (state.isLiveGas) {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Terhubung Google Sheet</span>';
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() { switchTab(btn.dataset.tab); });
+      });
+
+      // Dynamic upload requirement when category changes
+      document.getElementById('kategori').addEventListener('change', function(e) {
+        updateUploadRequirementUI(e.target.value);
+      });
+
+      // Visual hint for Telegram alert when high urgency selected
+      document.getElementById('prioritas').addEventListener('change', function(e) {
+        const isHigh = e.target.value.toLowerCase().indexOf('tinggi') !== -1 || e.target.value.toLowerCase().indexOf('mendesak') !== -1;
+        document.getElementById('urgencyTelegramHint').classList.toggle('hidden', !isHigh);
+      });
+
+      // File upload handler (max 5 MB -> Base64)
+      document.getElementById('fileUpload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) {
+          clearSelectedFile();
+          return;
+        }
+        const maxBytes = 5 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          showToast('Ukuran file melebihi 5 MB. Gunakan link Google Drive.', 'error');
+          clearSelectedFile();
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          const dataUrl = evt.target.result || '';
+          const base64 = dataUrl.split(',')[1] || '';
+          state.selectedFile = {
+            name: file.name,
+            mimeType: file.type || 'application/octet-stream',
+            size: file.size,
+            base64: base64
+          };
+          const kb = Math.round(file.size / 1024);
+          document.getElementById('filePreviewInfo').textContent = file.name + ' (' + kb + ' KB)';
+          document.getElementById('clearFileBtn').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('clearFileBtn').addEventListener('click', clearSelectedFile);
+      document.getElementById('resetFormBtn').addEventListener('click', function() {
+        clearSelectedFile();
+        updateUploadRequirementUI('');
+      });
+
+      // Submit ticket form
+      document.getElementById('ticketForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const npsn = document.getElementById('npsn').value.trim();
+        if (!/^[a-zA-Z0-9]{8}$/.test(npsn)) {
+          showToast('NPSN harus terdiri dari 8 karakter/angka.', 'error');
+          return;
+        }
+        const kategori = document.getElementById('kategori').value;
+        const linkLampiran = document.getElementById('linkLampiran').value.trim();
+        const rule = CATEGORY_UPLOAD_RULES[kategori];
+        if (rule && rule.required && !state.selectedFile && !linkLampiran) {
+          showToast('Kategori "' + kategori + '" mewajibkan unggah file atau menyertakan link berkas.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.classList.add('opacity-60');
+
+        const payload = {
+          npsn: npsn,
+          namaSekolah: document.getElementById('namaSekolah').value.trim(),
+          jenjang: document.getElementById('jenjang').value,
+          kecamatan: document.getElementById('kecamatan').value,
+          namaOperator: document.getElementById('namaOperator').value.trim(),
+          noWa: document.getElementById('noWa').value.trim(),
+          kategori: kategori,
+          prioritas: document.getElementById('prioritas').value,
+          uraian: document.getElementById('uraian').value.trim(),
+          linkLampiran: linkLampiran,
+          fileData: state.selectedFile ? {
+            name: state.selectedFile.name,
+            mimeType: state.selectedFile.mimeType,
+            base64: state.selectedFile.base64
+          } : null
+        };
+
+        try {
+          const res = await apiCreateTicket(payload);
+          if (res.ok && res.ticket) {
+            document.getElementById('confirmTicketId').textContent = res.ticket.Ticket_ID;
+            document.getElementById('confirmationCard').classList.remove('hidden');
+            const isHighUrgency = payload.prioritas.toLowerCase().indexOf('tinggi') !== -1 || payload.prioritas.toLowerCase().indexOf('mendesak') !== -1;
+            const tgBadge = document.getElementById('telegramAlertBadge');
+            if (isHighUrgency && (res.telegramNotified || !state.isLiveGas)) {
+              tgBadge.classList.remove('hidden');
+              tgBadge.textContent = state.isLiveGas
+                ? 'Notifikasi prioritas tinggi telah dikirim ke Telegram Bot Tim Dinas.'
+                : 'Simulasi: Notifikasi prioritas tinggi siap dikirim ke Telegram Bot saat terhubung ke GAS.';
+            } else {
+              tgBadge.classList.add('hidden');
+            }
+            e.target.reset();
+            clearSelectedFile();
+            updateUploadRequirementUI('');
+            document.getElementById('urgencyTelegramHint').classList.add('hidden');
+            showToast('Tiket ' + res.ticket.Ticket_ID + ' berhasil dibuat!', 'success');
+          } else {
+            showToast(res.error || 'Gagal mengirim tiket.', 'error');
+          }
+        } catch (err) {
+          showToast('Terjadi kesalahan: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+        }
+      });
+
+      document.getElementById('copyTicketBtn').addEventListener('click', function() {
+        const text = document.getElementById('confirmTicketId').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function() {
+            showToast('Nomor tiket disalin: ' + text, 'success');
+          }).catch(function() { fallbackCopy(text); });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Nomor tiket disalin: ' + text, 'success');
+      }
+
+      document.getElementById('goToTrackBtn').addEventListener('click', function() {
+        document.getElementById('trackQuery').value = document.getElementById('confirmTicketId').textContent;
+        switchTab('lacak');
+      });
+
+      document.getElementById('trackForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        renderTrackResults();
+      });
+      document.getElementById('trackResetBtn').addEventListener('click', function() {
+        document.getElementById('trackQuery').value = '';
+        renderTrackResults();
+      });
+
+      // Admin Login
+      document.getElementById('adminLoginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const roleKey = document.getElementById('adminRoleSelect').value;
+        const pin = document.getElementById('adminPinInput').value.trim();
+        const res = await apiVerifyAdmin(roleKey, pin);
+        if (res.ok && res.admin) {
+          state.adminSession = {
+            roleKey: res.admin.roleKey,
+            jenjang: res.admin.jenjang,
+            label: res.admin.label,
+            pin: pin
+          };
+          document.getElementById('adminLoginBox').classList.add('hidden');
+          document.getElementById('adminDashboard').classList.remove('hidden');
+          renderAdminDashboard();
+          showToast('Masuk sebagai ' + res.admin.label, 'success');
+        } else {
+          showToast(res.error || 'PIN Admin salah.', 'error');
+        }
+      });
+
+      document.getElementById('adminLogoutBtn').addEventListener('click', function() {
+        state.adminSession = null;
+        document.getElementById('adminPinInput').value = '';
+        document.getElementById('adminDashboard').classList.add('hidden');
+        document.getElementById('adminLoginBox').classList.remove('hidden');
+      });
+
+      document.getElementById('adminSearch').addEventListener('input', renderAdminDashboard);
+      document.getElementById('adminFilterJenjang').addEventListener('change', renderAdminDashboard);
+      document.getElementById('adminFilterKecamatan').addEventListener('change', renderAdminDashboard);
+      document.getElementById('adminFilterStatus').addEventListener('change', renderAdminDashboard);
+      document.getElementById('exportCsvBtn').addEventListener('click', exportTicketsCsv);
+      document.getElementById('refreshDataBtn').addEventListener('click', async function() {
+        await fetchTickets();
+        renderAdminDashboard();
+        showToast('Data diperbarui.', 'success');
+      });
+
+      document.getElementById('adminTableBody').addEventListener('click', function(e) {
+        const btn = e.target.closest('.open-update-btn');
+        if (btn) openUpdateModal(btn.dataset.ticketId);
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', closeUpdateModal);
+      document.getElementById('cancelModalBtn').addEventListener('click', closeUpdateModal);
+
+      document.getElementById('updateTicketForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const ticketId = document.getElementById('modalTicketId').value;
+        const status = document.getElementById('modalStatus').value;
+        const petugas = document.getElementById('modalPetugas').value.trim();
+        const catatan = document.getElementById('modalCatatan').value.trim();
+
+        const res = await apiUpdateTicket(ticketId, status, petugas, catatan);
+        if (res.ok) {
+          closeUpdateModal();
+          renderAdminDashboard();
+          showToast('Tiket ' + ticketId + ' diperbarui menjadi ' + status, 'success');
+        } else {
+          showToast(res.error || 'Gagal memperbarui tiket.', 'error');
+        }
+      });
+
+      await fetchTickets();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
