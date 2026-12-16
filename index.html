@@ -753,7 +753,7 @@
     function renderAttachmentChip(linkOrName) {
       if (!linkOrName) return '<span class="text-slate-400">Tanpa lampiran</span>';
       if (linkOrName.indexOf('http') === 0) {
-        return '<a href="' + escapeHtml(linkOrName) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-blue-600 hover:underline font-medium"></a>';
+        return '<a href="' + escapeHtml(linkOrName) + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-blue-600 hover:underline font-medium">Lihat Berkas</a>';
       }
       return '<span class="inline-flex items-center gap-1 text-slate-700 font-medium">Berkas: ' + escapeHtml(linkOrName) + '</span>';
     }
